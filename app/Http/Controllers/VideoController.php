@@ -5,13 +5,12 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreVideoRequest;
 use App\Models\Video;
 use Illuminate\Http\JsonResponse;
-use Video as GlobalVideo;
 
 class VideoController extends Controller
 {
     public function store(StoreVideoRequest $request): JsonResponse
     {
-        $video = GlobalVideo::create([
+        $video = Video::create([
             'user_id'        => $request->user()->id,
             'title'          => $request->title,
             'description'    => $request->description,
